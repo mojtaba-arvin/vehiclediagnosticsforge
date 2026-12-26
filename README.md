@@ -1,4 +1,30 @@
-# GitHub Repository Bootstrap
+# VehicleDiagnosticsForge
+
+**Status: candidate — product readiness is deferred.**
+
+VehicleDiagnosticsForge is a proposed vehicle-health diagnostics workspace analyzing ECU, sensor, and vehicle-system signals to identify component degradation and abnormal behavior, with a possible progression toward failure prediction and remaining-useful-life estimates. The initial segment, supported makes/models, and diagnostic protocols remain unvalidated.
+
+This repository is a prepared engineering foundation only. It does not connect to vehicles, read OBD/UDS data, decode DTCs, diagnose faults, predict failures, or calculate remaining useful life. No vehicle-data partner, supported-vehicle matrix, permissioned repair history, labeled fault corpus, or pilot is connected.
+
+## Product readiness boundary
+
+Product implementation remains deferred until the project has:
+- A named accountable owner and a selected initial buyer/vehicle segment.
+- Supported makes/models, ECU/OBD/UDS protocol specifications, lawful access, and a vehicle-data integration partner.
+- A read-only initial scope for capability discovery, DTC lifecycle, freeze-frame provenance, and technician-confirmed workshop/repair lineage.
+- Clear separation from FleetSignalForge's fleet-health and route/fuel analytics scope.
+- Vehicle/driver/owner data rights, consent, privacy, security, retention/deletion, and any insurer/OEM restrictions.
+- A component taxonomy, diagnostic workflow, technician confirmation, prediction horizon, RUL semantics, uncertainty, false-alarm/missed-failure handling, and safe escalation.
+- Verified vehicle-heldout fault data, traceable labels, baseline comparisons, and prospective validation before predictive failure/RUL claims.
+- Safety boundaries prohibiting actuator control or safety-critical vehicle control; maintenance decisions remain with qualified humans.
+- Reproducible protocol tests, malformed/stale-data handling, security tests, and independent pilot acceptance.
+- An approved distribution/support model and legally reviewed naming strategy.
+
+**Naming status:** VehicleDiagnosticsForge is provisional and not legally or commercially cleared.
+
+Do not use this repository to control vehicle systems or present unvalidated predictions as safety advice. No diagnostic accuracy, predictive performance, RUL accuracy, or operational savings is claimed.
+
+---
 
 [GitHub Repository Bootstrap — repository template for AI agent pending-work recovery](https://mojtaba-arvin.github.io/github-repository-bootstrap/)
 
