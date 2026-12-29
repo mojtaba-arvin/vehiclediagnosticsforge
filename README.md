@@ -1,90 +1,64 @@
 # VehicleDiagnosticsForge
 
-**Status: candidate — product readiness is deferred.**
+**Status: candidate concept — product implementation and release readiness are deferred.**
 
 VehicleDiagnosticsForge is a proposed vehicle-health diagnostics workspace analyzing ECU, sensor, and vehicle-system signals to identify component degradation and abnormal behavior, with a possible progression toward failure prediction and remaining-useful-life estimates. The initial segment, supported makes/models, and diagnostic protocols remain unvalidated.
 
 This repository is a prepared engineering foundation only. It does not connect to vehicles, read OBD/UDS data, decode DTCs, diagnose faults, predict failures, or calculate remaining useful life. No vehicle-data partner, supported-vehicle matrix, permissioned repair history, labeled fault corpus, or pilot is connected.
 
-## Product readiness boundary
-
-Product implementation remains deferred until the project has:
-- A named accountable owner and a selected initial buyer/vehicle segment.
-- Supported makes/models, ECU/OBD/UDS protocol specifications, lawful access, and a vehicle-data integration partner.
-- A read-only initial scope for capability discovery, DTC lifecycle, freeze-frame provenance, and technician-confirmed workshop/repair lineage.
-- Clear separation from FleetSignalForge's fleet-health and route/fuel analytics scope.
-- Vehicle/driver/owner data rights, consent, privacy, security, retention/deletion, and any insurer/OEM restrictions.
-- A component taxonomy, diagnostic workflow, technician confirmation, prediction horizon, RUL semantics, uncertainty, false-alarm/missed-failure handling, and safe escalation.
-- Verified vehicle-heldout fault data, traceable labels, baseline comparisons, and prospective validation before predictive failure/RUL claims.
-- Safety boundaries prohibiting actuator control or safety-critical vehicle control; maintenance decisions remain with qualified humans.
-- Reproducible protocol tests, malformed/stale-data handling, security tests, and independent pilot acceptance.
-- An approved distribution/support model and legally reviewed naming strategy.
-
 **Naming status:** VehicleDiagnosticsForge is provisional and not legally or commercially cleared.
 
-Do not use this repository to control vehicle systems or present unvalidated predictions as safety advice. No diagnostic accuracy, predictive performance, RUL accuracy, or operational savings is claimed.
+## Proposed diagnostic workflow
 
----
+Subject to vehicle-data partner and technician evidence, the initial read-only concept may support:
+- Vehicle and ECU capability discovery for an explicitly supported vehicle matrix.
+- DTC lifecycle and freeze-frame capture with source/time provenance.
+- Technician-confirmed workshop and repair lineage.
+- Analysis of component degradation and abnormal sensor/system behavior.
+- Conditional failure prediction or remaining-useful-life estimates only after verified vehicle-heldout data and prospective validation.
 
-[GitHub Repository Bootstrap — repository template for AI agent pending-work recovery](https://mojtaba-arvin.github.io/github-repository-bootstrap/)
+These are candidate workflow areas, not implemented product features. The initial vehicle segment, supported makes/models, and diagnostic protocols remain undecided.
 
-**A GitHub-native foundation for repository standards and agent work recovery—without surrendering repository ownership to an external control plane.**
+## Data access, provenance, and technician authority
 
-A conventional repository template solves the first day of a project. Bootstrap addresses two harder lifecycle problems: safely evolving shared engineering standards, and giving AI agents durable, recoverable work state without introducing an external state service or transferring repository ownership.
+Vehicle-data access requires lawful authorization, supported protocol definitions, and a qualified integration partner. DTC and freeze-frame records need source, timestamp, vehicle/ECU identity, decoding version, and data-quality provenance. Repair lineage must be confirmed by qualified technicians; model inference is not a verified repair record.
 
-This repository is both the maintained implementation and the canonical GitHub template source. It supports three deliberate workflows:
+Vehicle, driver, and owner data require explicit rights, consent where applicable, privacy, security, retention/deletion, and review of insurer/OEM restrictions.
 
-- **Initialize** new repositories from a reusable engineering baseline.
-- **Adopt** existing repositories through read-only assessment and a reviewable pull request, without recreating the project.
-- **Update** shared, explicitly managed files from an immutable Bootstrap revision through a deterministic plan and destination pull request.
+## Prediction and safety boundaries
 
-The design is ownership-aware: shared files can evolve, while project-owned files, owner-managed settings, and independently managed components remain outside the updater's write authority.
+Failure prediction and remaining-useful-life estimates remain conditional. They require vehicle-heldout labeled fault data, traceable labels, baseline comparisons, defined prediction horizons, uncertainty, false-alarm/missed-failure handling, and prospective validation.
 
-## Why this exists
+No actuator control or safety-critical vehicle control is in scope. Maintenance decisions remain with qualified humans. Do not present unvalidated predictions as safety advice or authoritative diagnosis.
 
-Templates are useful scaffolding, but copying files does not provide a safe update lifecycle. A broad synchronization script can overwrite project-specific decisions; a mandatory central service can make otherwise independent repositories operationally dependent on it. Bootstrap takes a different approach: versioned shared capabilities, explicit file ownership, conflict detection, reviewed changes, and destination-owned acceptance.
+## Readiness gates
 
-## Engineering principles
+Product implementation remains deferred until the project has:
+1. A named accountable owner and a selected initial buyer/vehicle segment.
+2. Supported makes/models, ECU/OBD/UDS protocol specifications, lawful access, and a vehicle-data integration partner.
+3. A read-only initial scope for capability discovery, DTC lifecycle, freeze-frame provenance, and technician-confirmed workshop/repair lineage.
+4. Clear separation from FleetSignalForge's fleet-health and route/fuel analytics scope.
+5. Vehicle/driver/owner data rights, consent, privacy, security, retention/deletion, and any insurer/OEM restrictions.
+6. A component taxonomy, diagnostic workflow, technician confirmation, prediction horizon, RUL semantics, uncertainty, false-alarm/missed-failure handling, and safe escalation.
+7. Verified vehicle-heldout fault data, traceable labels, baseline comparisons, and prospective validation before predictive failure/RUL claims.
+8. Safety boundaries prohibiting actuator control or safety-critical vehicle control; maintenance decisions remain with qualified humans.
+9. Reproducible protocol tests, malformed/stale-data handling, security tests, and independent pilot acceptance.
+10. An approved distribution/support model and legally reviewed naming strategy.
 
-- **Independent repositories:** a destination remains buildable and maintainable without a live dependency on Bootstrap or Gateway.
-- **Explicit ownership:** only paths marked `bootstrap-managed` are eligible for shared updates.
-- **Immutable inputs:** updates use a pinned 40-character source commit rather than a floating branch.
-- **Plan before mutation:** preview and apply are separate; stale state, digest mismatches, and conflicts stop the operation.
-- **Pull-request governance:** changes are proposed on a branch, checked by the destination's own CI, and merged by its maintainers.
-- **Verified outcomes:** the updater reads back the resulting PR head and checks the expected file content and modes.
-- **Repository-native agent recovery:** one machine-owned Issue stores a compact recovery index; one destination-owned workflow is the only writer; agents read the state and resume exact work rather than publishing competing snapshots.
+See [product readiness](docs/PRODUCT-READINESS.md) and [project positioning](docs/project-positioning.md) for the current decision and evidence requirements.
 
-## Repository-native Agent coordination and recovery
+## Explicit non-claims
 
-Agents can crash, lose context, or run concurrently. Bootstrap does not solve that by adding an Agent Manager, State Server, database, or external queue. The destination repository owns its own recovery state:
+VehicleDiagnosticsForge does not currently claim:
+- Diagnostic accuracy or validated fault detection.
+- Predictive failure performance or remaining-useful-life accuracy.
+- Safety advice or authority over maintenance decisions.
+- Actuator control or safety-critical vehicle control.
+- Operational savings, customer adoption, or production integrations.
 
-![Pending Work lifecycle for AI agents](website/public/repository-bootstrap-800-light.gif)
+## Repository lifecycle and Bootstrap operations
 
-*The diagram shows how agents discover, claim, resume, and hand off repository-owned work through the Pending Work index.*
-
-- **One state record:** a dedicated open GitHub Issue (`chore: bootstrap pending-work state`, labeled `bootstrap:state`) stores a compact, schema-validated index of relevant Issue/branch/PR relationships.
-- **One canonical writer:** the destination-owned `pending-actions.yml` workflow creates, rebuilds, repairs, and verifies that Issue. Agents are readers; they must not edit its title, label, or body.
-- **Event-driven refresh:** relevant Issue, PR, and issue-linked branch events trigger refreshes; a scheduled refresh repairs missed event paths. Each refresh rebuilds the snapshot from current GitHub state instead of applying event deltas.
-- **Serialized publication:** the writer uses a repository-scoped GitHub Actions concurrency group that serializes refresh publication without cancelling the active run.
-- **Deterministic claims:** agents converge on `<type>/issue-N`, where type is derived from the Issue title. Only a genuinely unrecoverable task uses `<same-type>/issue-N-recovery-K`. GitHub's atomic create-ref operation is the claim boundary; an existing ref is read back and reused, never overwritten or replaced with an alternate name.
-- **Fail-closed recovery:** ambiguous or unknown Issue/branch/PR relationships are not guessed. Partial collection coverage never proves absence; stale and orphaned work is surfaced for inspection, not automatically deleted.
-
-This makes recovery independent of an individual agent's memory. A replacement agent can read the repository-owned index and continue from the recorded refs, while the repository retains the only write authority for the shared snapshot. The index is eventually consistent—not a transactional event ledger—and the design does not promise zero duplicate risk during the refresh gap. See [Pending Work Recovery and Auto-merge Lifecycle](docs/architecture/pending-work-recovery.md) for triggers, schema, permissions, consistency limits, and recovery rules.
-
-## Product scope
-
-See [project positioning and repository metadata](docs/project-positioning.md) for the product problem, intended audience, evidence-based category positioning, and recommended GitHub About metadata.
-
-The product is a **repository template with safe maintenance and repository-native agent recovery**, not a repository fleet manager or autonomous agent runtime.
-
-- Each destination repository remains independent and does not need this repository or the Gateway at runtime.
-- Shared updates are limited to explicitly `bootstrap-managed` paths.
-- Project-owned and owner-managed files/settings are preserved.
-- Shared changes are pinned, reviewed in a destination pull request, and validated by that destination's own CI.
-- Agent recovery requires no external database, hosted state server, fleet dashboard, or external queue. GitHub Issues and Actions provide the repository-local state and serialized writer path.
-- A configured Gateway may optionally handle privileged cross-repository operations; it is not the writer or storage layer for the Pending Work snapshot.
-
-See [the accepted template maintenance architecture](docs/architecture/template-maintenance.md), [existing-repository adoption architecture](docs/architecture/bootstrap-adoption-architecture.md), [adoption program #149](https://github.com/mojtaba-arvin/github-repository-bootstrap/issues/149), and [template maintenance issue #19](https://github.com/mojtaba-arvin/github-repository-bootstrap/issues/19).
+The product description above is repository-owned. The following sections preserve the shared repository-template operating contract; they describe repository engineering and lifecycle procedures, not product functionality.
 
 ## Create a new repository
 
@@ -93,7 +67,7 @@ See [the accepted template maintenance architecture](docs/architecture/template-
 3. Create the repository. GitHub copies default-branch files into a new repository with fresh, unrelated Git history.
 4. Have the configured central Gateway initialize the destination. The agent submits a Gateway request; Gateway verifies the human requester's effective `admin` permission and dispatches the destination-owned **Initialize template repository** workflow at the exact current default-branch SHA. No local clone, local `gh auth`, or manual Actions dispatch is required. Set `preview_only=true` for a read-only preview.
 5. Review and merge the initialization PR. It updates destination identity/provenance, enrolls the Gateway-verified administrator as the initial Task-v1 actor, and clears copied source verification evidence. It does not push directly to the default branch.
-6. After the initialization PR's exact-head `PR gate` succeeds, have a repository administrator run the Bootstrap administration reconciler with that exact PR-head SHA. It installs and reads back the active all-branches naming Ruleset, protected semantic-version tag Ruleset, and main governance Ruleset. A template copy or initialization PR alone never configures GitHub administration.
+6. After the initialization PR's exact-head `PR gate` succeeds, have a repository administrator run the Bootstrap administration reconciler with that exact PR-head SHA. It installs and reads back the active all-branches naming Ruleset, protected semantic-version tag Ruleset, and main governance Ruleset. It also verifies/enables GitHub Actions pull-request creation through the configured Gateway GH-003 operation, preserving the existing default workflow-token permission. The target App needs repository `Administration:read` to inspect and `Administration:write` to enable it; failure is reported as incomplete, with the exact manual setting path. A template copy or initialization PR alone never configures GitHub administration.
 7. Replace project-specific README sections and review `AGENTS.md`, issue/PR templates, workflows, and engineering policy. Keep only checks that match the new project's real build/test conventions.
 8. Ensure GitHub Actions is enabled and the configured Gateway App installation includes the destination. If the App is configured for selected repositories, include the new destination. GitHub template creation does not copy Actions settings or App installations.
 9. Verify the destination's own CI, rulesets, branch protection, token permissions, and task-v1 behavior before describing it as operational.
